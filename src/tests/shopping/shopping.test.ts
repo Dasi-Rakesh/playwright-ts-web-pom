@@ -41,4 +41,14 @@ test.describe('[@Feature-Shopping] Verify Shopping test scenarios', () => {
         // Verify error message displayed
         await expect(cartPage.postalErrorMessage).toHaveText(shoppingTestData.postalErrorMessage);
     });
+
+    test('[@P1 @Regression] Verify that the customer is unable to continue checkout without a first name', async ({ page, inventoryPage, cartPage }) => {
+        await inventoryPage.navigateToInventoryPage();
+        await inventoryPage.navigateToCartPage();
+        await expect(cartPage.itemNameInput).toHaveText(shoppingTestData.itemName);
+
+        await cartPage.enterCheckoutInformation('', shoppingTestData.lastName, shoppingTestData.postalCode);
+        await expect(page).not.toHaveURL('/checkout-step-two.html');
+        await expect(cartPage.postalErrorMessage).toHaveText(shoppingTestData.firstNameErrorMessage);
+    });
 });
