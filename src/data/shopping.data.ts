@@ -5,6 +5,7 @@ type ShoppingData = {
     lastName: string;
     postalCode: string;
     itemName: string;
+    firstNameErrorMessage: string;
     postalErrorMessage: string;
     successMessage: string;
 };
@@ -14,6 +15,7 @@ const shoppingData: Record<'dev' | 'uat', ShoppingData> = {
         lastName: 'Doe',
         postalCode: '90001',
         itemName: 'Sauce Labs Backpack',
+        firstNameErrorMessage: 'Error: First Name is required',
         postalErrorMessage: 'Error: Postal Code is required',
         successMessage: 'Thank you for your order!',
     },
@@ -22,6 +24,7 @@ const shoppingData: Record<'dev' | 'uat', ShoppingData> = {
         lastName: 'Doe',
         postalCode: '90001',
         itemName: 'Sauce Labs Backpack',
+        firstNameErrorMessage: 'Error: First Name is required',
         postalErrorMessage: 'Error: Postal Code is required',
         successMessage: 'Thank you for your order!',
     },
